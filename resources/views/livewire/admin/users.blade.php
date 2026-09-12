@@ -216,6 +216,43 @@
                 <form wire:submit.prevent="update">
                     <div class="modal-body">
                         <div class="row g-3">
+                            <!-- Photo -->
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">
+                                    <i class="bx bx-image me-1 text-info"></i> Profile Photo
+                                </label>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="edit-user-avatar">
+                                        @if($photo)
+                                            <img src="{{ $photo->temporaryUrl() }}" class="rounded-circle" style="width: 70px; height: 70px; object-fit: cover;">
+                                        @elseif($existingPhoto)
+                                            <img src="{{ asset('storage/' . $existingPhoto) }}" class="rounded-circle" style="width: 70px; height: 70px; object-fit: cover;">
+                                        @else
+                                            <div class="avatar-placeholder rounded-circle bg-primary bg-opacity-10 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                                                <i class="bx bx-user text-primary fs-3"></i>
+                                            </div>
+                                        @endif
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <input type="file"
+                                               wire:model="photo"
+                                               accept="image/*"
+                                               class="form-control @error('photo') is-invalid @enderror">
+                                        @error('photo')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                        <div wire:loading wire:target="photo" class="small text-muted mt-1">
+                                            <span class="spinner-border spinner-border-sm me-1"></span> Uploading...
+                                        </div>
+                                        @if($existingPhoto && !$photo)
+                                            <button type="button" wire:click="removeExistingPhoto" class="btn btn-sm btn-outline-danger mt-2">
+                                                <i class="bx bx-trash me-1"></i> Remove Photo
+                                            </button>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+
                             <!-- Name -->
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">
@@ -226,6 +263,20 @@
                                        class="form-control @error('name') is-invalid @enderror"
                                        placeholder="Enter full name">
                                 @error('name')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- Title -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    <i class="bx bx-id-card me-1 text-info"></i> Job Title
+                                </label>
+                                <input type="text"
+                                       wire:model="title"
+                                       class="form-control @error('title') is-invalid @enderror"
+                                       placeholder="e.g. Full Stack Developer">
+                                @error('title')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>

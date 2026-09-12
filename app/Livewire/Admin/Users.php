@@ -24,20 +24,25 @@ class Users extends Component
     public $showDeleteModal = false;
     public $userId;
     public $name;
+    public $title;
     public $email;
     public $phone;
     public $role;
     public $password;
     public $password_confirmation;
+    public $photo;
+    public $existingPhoto;
 
     protected function rules()
     {
         return [
             'name' => 'required|string|max:255',
+            'title' => 'nullable|string|max:255',
             'email' => 'required|email|unique:users,email,' . $this->userId,
             'phone' => 'nullable|string|max:20',
             'role' => 'required|exists:roles,name',
             'password' => 'nullable|min:6|confirmed',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,svg|max:2048',
         ];
     }
 
@@ -49,6 +54,8 @@ class Users extends Component
         'role.required' => 'Please select a role.',
         'password.min' => 'Password must be at least 6 characters.',
         'password.confirmed' => 'Passwords do not match.',
+        'photo.image' => 'The file must be an image.',
+        'photo.max' => 'The image must be less than 2MB.',
     ];
 
     public function updatingSearch()
@@ -71,18 +78,26 @@ class Users extends Component
         $user = User::with('roles')->findOrFail($id);
         $this->userId = $user->id;
         $this->name = $user->name;
+        $this->title = $user->title;
         $this->email = $user->email;
         $this->phone = $user->phone;
         $this->role = $user->roles->first()?->name ?? '';
         $this->password = '';
         $this->password_confirmation = '';
+        $this->photo = null;
+        $this->existingPhoto = $user->photos[0] ?? null;
         $this->showEditModal = true;
+    }
+
+    public function removeExistingPhoto()
+    {
+        $this->existingPhoto = null;
     }
 
     public function closeEditModal()
     {
         $this->showEditModal = false;
-        $this->reset(['userId', 'name', 'email', 'phone', 'role', 'password', 'password_confirmation']);
+        $this->reset(['userId', 'name', 'title', 'email', 'phone', 'role', 'password', 'password_confirmation', 'photo', 'existingPhoto']);
         $this->resetValidation();
     }
 
@@ -94,12 +109,19 @@ class Users extends Component
 
         $data = [
             'name' => $this->name,
+            'title' => $this->title,
             'email' => $this->email,
             'phone' => $this->phone,
         ];
 
         if ($this->password) {
             $data['password'] = Hash::make($this->password);
+        }
+
+        if ($this->photo) {
+            $data['photos'] = [$this->photo->store('photos', 'public')];
+        } elseif (!$this->existingPhoto) {
+            $data['photos'] = [];
         }
 
         $user->update($data);

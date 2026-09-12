@@ -196,22 +196,14 @@
                             <label class="form-label fw-semibold">
                                 <i class="bx bx-calendar-edit me-1 text-warning"></i> Requested Duration (months)
                             </label>
-                            <div class="input-group">
-                                <input type="number"
-                                       wire:model="editedDurationMonths"
-                                       class="form-control @error('editedDurationMonths') is-invalid @enderror"
-                                       min="1" max="60" step="1">
-                                <button wire:click="updateRenewalDuration"
-                                        type="button"
-                                        class="btn btn-outline-warning"
-                                        title="Correct the requested duration">
-                                    <i class="bx bx-save"></i> Update
-                                </button>
-                                @error('editedDurationMonths')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                            <div class="form-text">Fix this if the client made a mistake when requesting the renewal, then click Update before processing.</div>
+                            <input type="number"
+                                   wire:model="editedDurationMonths"
+                                   class="form-control @error('editedDurationMonths') is-invalid @enderror"
+                                   min="1" max="60" step="1">
+                            @error('editedDurationMonths')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            <div class="form-text">Fix this if the client made a mistake when requesting the renewal — the corrected duration is saved when you process the license.</div>
                         </div>
                     @endif
 
@@ -232,7 +224,7 @@
                     </div>
 
                     <button wire:click="processLicense"
-                            wire:confirm="Approve this renewal request and mark the service license as processed?"
+                            wire:confirm="Save the requested duration and mark this service license as processed?"
                             class="btn btn-primary radius-30 w-100">
                         <i class="bx bx-check-double"></i> Process License
                     </button>

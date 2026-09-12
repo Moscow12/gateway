@@ -60,37 +60,25 @@ class Clientinvoices extends Component
             : null;
     }
 
-    public function updateRenewalDuration()
-    {
-        $this->validate([
-            'selectedRenewalRequestId' => 'required|exists:license_renewal_requests,id',
-            'editedDurationMonths' => 'required|integer|min:1|max:60',
-        ], [
-            'selectedRenewalRequestId.required' => 'Please select a renewal request to update.',
-        ]);
-
-        $renewalRequest = LicenseRenewalRequest::findOrFail($this->selectedRenewalRequestId);
-        $renewalRequest->duration_months = $this->editedDurationMonths;
-        $renewalRequest->end_date = $renewalRequest->start_date
-            ->copy()
-            ->addMonths($this->editedDurationMonths);
-        $renewalRequest->save();
-
-        session()->flash('message', "Renewal request #{$renewalRequest->id} updated to {$this->editedDurationMonths} month(s).");
-        $this->loadProcessingOptions();
-    }
-
     public function processLicense()
     {
         $this->validate([
             'selectedRenewalRequestId' => 'required|exists:license_renewal_requests,id',
             'selectedClientServiceId' => 'required|exists:client_services,id',
+            'editedDurationMonths' => 'required|integer|min:1|max:60',
         ], [
             'selectedRenewalRequestId.required' => 'Please select a renewal request to approve.',
             'selectedClientServiceId.required' => 'Please select which service license to mark as processed.',
         ]);
 
         $renewalRequest = LicenseRenewalRequest::findOrFail($this->selectedRenewalRequestId);
+
+        // Correct the requested duration first (in case the requester made a
+        // mistake) so the license is processed against the right end date.
+        $renewalRequest->duration_months = $this->editedDurationMonths;
+        $renewalRequest->end_date = $renewalRequest->start_date
+            ->copy()
+            ->addMonths($this->editedDurationMonths);
         $renewalRequest->status = LicenseRenewalRequest::STATUS_PROCESSED;
         $renewalRequest->save();
 
@@ -108,6 +96,7 @@ class Clientinvoices extends Component
 
         $this->selectedRenewalRequestId = null;
         $this->selectedClientServiceId = null;
+        $this->editedDurationMonths = null;
         $this->loadProcessingOptions();
     }
 
