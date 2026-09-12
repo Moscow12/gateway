@@ -124,6 +124,22 @@
                 </div>
             </div>
         </div>
+        <div class="col-6 col-lg">
+            <div class="card radius-10 border-start border-purple border-4 cursor-pointer {{ $statusFilter === 'pending_renewal' ? 'shadow-sm  bg-opacity-5' : '' }}"
+                 wire:click="$set('statusFilter', 'pending_renewal')">
+                <div class="card-body py-3">
+                    <div class="d-flex align-items-center">
+                        <div>
+                            <p class="mb-0 text-secondary small">Pending Renewal</p>
+                            <h4 class="my-1 text-purple">{{ $pendingRenewalClients }}</h4>
+                        </div>
+                        <div class="widgets-icons-2 rounded-circle  bg-opacity-10 text-purple ms-auto">
+                            <i class="bx bx-bell"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Clients Table Card -->
@@ -158,6 +174,7 @@
                         <option value="active">Active Invoice</option>
                         <option value="expired">Expired</option>
                         <option value="expiring_soon">Expiring Soon</option>
+                        <option value="pending_renewal">Pending Renewal</option>
                     </select>
                 </div>
 
@@ -203,6 +220,7 @@
                             <th>Client</th>
                             <th>Contact</th>
                             <th>Status</th>
+                            <th style="width: 130px;">Renewal</th>
                             <th>Code</th>
                             <th>Secret Key</th>
                             <th style="width: 150px;" class="text-center">Actions</th>
@@ -212,6 +230,7 @@
                         @forelse($clients as $index => $client)
                             @php
                                 $clientStatus = $this->getClientStatus($client);
+                                $pendingRenewal = $client->pendingRenewalRequests->first();
                             @endphp
                             <tr class="{{ in_array($client->id, $selectedClients) ? 'table-active' : '' }}">
                                 <td>
@@ -282,6 +301,15 @@
                                     @endif
                                 </td>
                                 <td>
+                                    @if($pendingRenewal)
+                                        <span class="badge bg-purple bg-opacity-10 text-purple px-3 py-2" title="{{ ucfirst($pendingRenewal->status) }} renewal request submitted {{ $pendingRenewal->created_at?->diffForHumans() }}">
+                                            <i class="bx bx-bell me-1"></i>{{ ucfirst($pendingRenewal->status) }}
+                                        </span>
+                                    @else
+                                        <span class="text-muted">-</span>
+                                    @endif
+                                </td>
+                                <td>
                                     @if($client->clientcode)
                                         <span class="badge bg-dark bg-opacity-10 text-dark px-3 py-2">
                                             <i class="bx bx-hash me-1"></i>{{ $client->clientcode }}
@@ -331,7 +359,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="8" class="text-center py-5">
+                                <td colspan="9" class="text-center py-5">
                                     <div class="text-muted">
                                         <i class="bx bx-group fs-1 d-block mb-3"></i>
                                         @if($statusFilter !== 'all')
@@ -469,6 +497,15 @@
     <style>
         .cursor-pointer {
             cursor: pointer;
+        }
+        .border-purple {
+            border-color: #6f42c1 !important;
+        }
+        .text-purple {
+            color: #6f42c1 !important;
+        }
+        .bg-purple {
+            background-color: #6f42c1 !important;
         }
         .widgets-icons-2 {
             width: 45px;

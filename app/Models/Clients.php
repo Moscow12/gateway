@@ -39,4 +39,17 @@ class Clients extends Model
     {
         return $this->services()->where('status', ClientService::STATUS_ACTIVE);
     }
+
+    public function renewalRequests()
+    {
+        return $this->hasMany(LicenseRenewalRequest::class, 'client_id');
+    }
+
+    public function pendingRenewalRequests()
+    {
+        return $this->renewalRequests()->whereIn('status', [
+            LicenseRenewalRequest::STATUS_PENDING,
+            LicenseRenewalRequest::STATUS_ACKNOWLEDGED,
+        ]);
+    }
 }

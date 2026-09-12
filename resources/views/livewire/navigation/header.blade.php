@@ -116,10 +116,14 @@
             </div>
             <div class="user-box dropdown px-3">
                 <a class="d-flex align-items-center nav-link dropdown-toggle gap-3 dropdown-toggle-nocaret" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <img src="{{ asset('admin/images/avatars/avatar-2.png') }}" class="user-img" alt="user avatar">
+                    @if(Auth::user()->photos && is_array(Auth::user()->photos) && count(Auth::user()->photos) > 0)
+                        <img src="{{ asset('storage/' . Auth::user()->photos[0]) }}" class="user-img" alt="{{ Auth::user()->name }}" style="object-fit: cover;">
+                    @else
+                        <img src="{{ asset('admin/images/avatars/avatar-2.png') }}" class="user-img" alt="{{ Auth::user()->name }}">
+                    @endif
                     <div class="user-info">
                         <p class="user-name mb-0">{{ Auth::user()->name }}</p>
-                        <p class="designattion mb-0">Web Designer</p>
+                        <p class="designattion mb-0">{{ Auth::user()->title ?? 'Team Member' }}</p>
                     </div>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end">

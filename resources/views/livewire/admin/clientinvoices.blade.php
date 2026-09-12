@@ -174,7 +174,7 @@
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Renewal Request</label>
-                        <select wire:model="selectedRenewalRequestId"
+                        <select wire:model.live="selectedRenewalRequestId"
                                 class="form-select @error('selectedRenewalRequestId') is-invalid @enderror">
                             <option value="">Select renewal request...</option>
                             @foreach($pendingRenewalRequests ?? [] as $req)
@@ -190,6 +190,30 @@
                             <div class="form-text">No pending renewal requests for this client.</div>
                         @endif
                     </div>
+
+                    @if($selectedRenewalRequestId)
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                <i class="bx bx-calendar-edit me-1 text-warning"></i> Requested Duration (months)
+                            </label>
+                            <div class="input-group">
+                                <input type="number"
+                                       wire:model="editedDurationMonths"
+                                       class="form-control @error('editedDurationMonths') is-invalid @enderror"
+                                       min="1" max="60" step="1">
+                                <button wire:click="updateRenewalDuration"
+                                        type="button"
+                                        class="btn btn-outline-warning"
+                                        title="Correct the requested duration">
+                                    <i class="bx bx-save"></i> Update
+                                </button>
+                                @error('editedDurationMonths')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="form-text">Fix this if the client made a mistake when requesting the renewal, then click Update before processing.</div>
+                        </div>
+                    @endif
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Service / License</label>

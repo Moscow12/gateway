@@ -23,7 +23,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <link href="{{ asset('admin/css/app.css') }}" rel="stylesheet">
     <link href="{{ asset('admin/css/icons.css') }}" rel="stylesheet">
-    <title>{{ config('app.name', 'STJH') }}</title>
+    <title>{{ config('app.name', 'TS') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 

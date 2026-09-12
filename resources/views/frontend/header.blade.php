@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Saint Joseph | CDH :  </title>
+<title>{{ $companyDetails?->company_name ?? config('app.name') }}</title>
 
 <!-- Stylesheets -->
 <link href="{{ asset('web/css/bootstrap.css') }}" rel="stylesheet">
@@ -45,16 +45,28 @@
                 <div class="inner-container">
                     <div class="top-left">
                         <ul class="contact-list clearfix">
-                            <li><i class="flaticon-hospital-1"></i>233 Soweto, Moshi, Kilimanjaro, TZ </li>
-                            <li><i class="flaticon-back-in-time"></i>Mon - Sunday 24/7</li>
+                            @if($companyDetails?->address)
+                                <li><i class="flaticon-hospital-1"></i>{{ $companyDetails->address }}</li>
+                            @endif
+                            @if($companyDetails?->working_hours_weekdays)
+                                <li><i class="flaticon-back-in-time"></i>{{ $companyDetails->working_hours_weekdays }}</li>
+                            @endif
                         </ul>
                     </div>
                     <div class="top-right">
                         <ul class="social-icon-one">
-                            <li><a href="#" ><span class="fab fa-facebook-f"></span></a></li>
-                            <li><a href="#" ><span class="fab fa-twitter" ></span></a></li>
-                            <li><a href="#" ><span class="fab fa-instagram"></span></a></li>
-                            <li><a href="#" ><span class="fab fa-linkedin-in"></span></a></li>
+                            @if($companyDetails?->facebook)
+                                <li><a href="{{ $companyDetails->facebook }}" target="_blank"><span class="fab fa-facebook-f"></span></a></li>
+                            @endif
+                            @if($companyDetails?->twitter)
+                                <li><a href="{{ $companyDetails->twitter }}" target="_blank"><span class="fab fa-twitter"></span></a></li>
+                            @endif
+                            @if($companyDetails?->instagram)
+                                <li><a href="{{ $companyDetails->instagram }}" target="_blank"><span class="fab fa-instagram"></span></a></li>
+                            @endif
+                            @if($companyDetails?->linkedin)
+                                <li><a href="{{ $companyDetails->linkedin }}" target="_blank"><span class="fab fa-linkedin-in"></span></a></li>
+                            @endif
                         </ul>
                     </div>
                 </div>
@@ -68,7 +80,15 @@
                 <!-- Main box -->
                 <div class="main-box">
                     <div class="logo-box">
-                        <div class="logo"><a href="#"><img src="{{ asset('web/images/logo.png') }}" alt="" title=""></a></div>
+                        <div class="logo">
+                            <a href="{{ route('home') }}">
+                                @if($companyDetails?->logo)
+                                    <img src="{{ asset('storage/' . $companyDetails->logo) }}" alt="{{ $companyDetails->company_name }}" title="{{ $companyDetails->company_name }}">
+                                @else
+                                    <img src="{{ asset('web/images/logo.png') }}" alt="" title="">
+                                @endif
+                            </a>
+                        </div>
                     </div>
 
                     <!--Nav Box-->
@@ -76,25 +96,18 @@
                         <nav class="nav main-menu">
                             <ul class="navigation" id="navbar">
                                 <li class="current">
-                                <a href="https://stjosephhospitalmoshi.or.tz/index.php?q=home"> Home</a>
-                                   
+                                    <a href="{{ route('home') }}"> Home</a>
                                 </li>
 
-                                <li >
-                                   <a href="https://stjosephhospitalmoshi.or.tz/index.php?q=abt">About Us</a>
+                                <li>
+                                    <a href="{{ route('about-us') }}">About Us</a>
                                 </li>
-                                 <li >
-                                   <a href="{{ route('viewtem') }}">Team</a>
+                                <li>
+                                    <a href="{{ route('viewtem') }}">Team</a>
                                 </li>
-                                <li class="dropdown">
-                                    <span>Departments</span>
-                                    <ul>
-                                        <li><a href="https://stjosephhospitalmoshi.or.tz/index.php?q=deps">Departments</a></li>
-                                    </ul>
-                                </li>
-                                <li><a href="https://stjosephhospitalmoshi.or.tz/index.php?q=serv">SERVICES</a></li>
-                                <li><a href="https://stjosephhospitalmoshi.or.tz/index.php?q=galler">FACILITIES</a></li>
-                                <li><a href="https://stjosephhospitalmoshi.or.tz/index.php?q=contacts">Contact</a></li>
+                                <li><a href="{{ route('services') }}">SERVICES</a></li>
+                                <li><a href="{{ route('portfolio') }}">FACILITIES</a></li>
+                                <li><a href="{{ route('contact-us') }}">Contact</a></li>
                             </ul>
                         </nav>
                         <!-- Main Menu End-->

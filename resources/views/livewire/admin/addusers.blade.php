@@ -49,6 +49,9 @@
 
                     @if($name || $email || $phone)
                         <h4 class="mb-1">{{ $name ?: 'New User' }}</h4>
+                        @if($title)
+                            <p class="text-secondary mb-1">{{ $title }}</p>
+                        @endif
                         @if($role)
                             <span class="badge bg-{{ $role === 'super-admin' ? 'danger' : ($role === 'admin' ? 'warning' : ($role === 'manager' ? 'info' : 'primary')) }} mb-2">
                                 {{ ucfirst(str_replace('-', ' ', $role)) }}
@@ -121,6 +124,20 @@
                                        class="form-control @error('name') is-invalid @enderror"
                                        placeholder="Enter full name">
                                 @error('name')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <!-- Title -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    <i class="bx bx-id-card me-1 text-info"></i> Job Title
+                                </label>
+                                <input type="text"
+                                       wire:model.live="title"
+                                       class="form-control @error('title') is-invalid @enderror"
+                                       placeholder="e.g. Full Stack Developer">
+                                @error('title')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>

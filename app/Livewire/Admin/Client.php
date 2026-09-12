@@ -6,6 +6,7 @@ use App\Models\Clients;
 use App\Models\Smscategories;
 use App\Models\invoices;
 use App\Models\ClientService;
+use App\Models\LicenseRenewalRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 use Livewire\Component;
@@ -26,6 +27,7 @@ class Client extends Component
     public $activeClients = 0;
     public $expiredClients = 0;
     public $expiringSoonClients = 0;
+    public $pendingRenewalClients = 0;
 
     public function mount($id = null)
     {
@@ -80,6 +82,14 @@ class Client extends Component
             $q->where('status', 'active')
               ->where('license_end_date', '<=', Carbon::now()->addDays(30))
               ->where('license_end_date', '>', Carbon::now());
+        })->count();
+
+        // Clients with a pending/acknowledged recurring service renewal request
+        $this->pendingRenewalClients = Clients::whereHas('renewalRequests', function($q) {
+            $q->whereIn('status', [
+                LicenseRenewalRequest::STATUS_PENDING,
+                LicenseRenewalRequest::STATUS_ACKNOWLEDGED,
+            ]);
         })->count();
     }
 
@@ -196,9 +206,18 @@ class Client extends Component
                       ->where('license_end_date', '>', Carbon::now());
                 });
                 break;
+
+            case 'pending_renewal':
+                $query->whereHas('renewalRequests', function($q) {
+                    $q->whereIn('status', [
+                        LicenseRenewalRequest::STATUS_PENDING,
+                        LicenseRenewalRequest::STATUS_ACKNOWLEDGED,
+                    ]);
+                });
+                break;
         }
 
-        $this->clients = $query->with(['invoices', 'services'])->get();
+        $this->clients = $query->with(['invoices', 'services', 'pendingRenewalRequests'])->get();
     }
 
     public function getClientStatus($client)

@@ -13,6 +13,7 @@ class Addusers extends Component
     use WithFileUploads;
 
     public $name = '';
+    public $title = '';
     public $email = '';
     public $role = '';
     public $phone = '';
@@ -24,6 +25,7 @@ class Addusers extends Component
     {
         return [
             'name' => 'required|string|max:255',
+            'title' => 'nullable|string|max:255',
             'email' => 'required|email|unique:users,email',
             'role' => 'required|exists:roles,name',
             'phone' => 'nullable|string|max:20',
@@ -67,7 +69,7 @@ class Addusers extends Component
 
     public function resetForm()
     {
-        $this->reset(['name', 'email', 'role', 'phone', 'password', 'password_confirmation', 'photos']);
+        $this->reset(['name', 'title', 'email', 'role', 'phone', 'password', 'password_confirmation', 'photos']);
         $defaultRole = Role::where('name', 'user')->first();
         $this->role = $defaultRole ? $defaultRole->name : '';
         $this->resetValidation();
@@ -84,6 +86,7 @@ class Addusers extends Component
 
         $user = User::create([
             'name' => $this->name,
+            'title' => $this->title,
             'email' => $this->email,
             'password' => Hash::make($this->password),
             'phone' => $this->phone,

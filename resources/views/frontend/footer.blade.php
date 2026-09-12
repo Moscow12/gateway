@@ -35,18 +35,34 @@
                             <div class="footer-column col-xl-7 col-lg-6 col-md-6 col-sm-12">
                                 <div class="footer-widget about-widget">
                                     <div class="logo">
-                                        <a href="#"><img src="images/logo.png" alt="" /></a>
+                                        <a href="{{ route('home') }}">
+                                            @if($companyDetails?->logo)
+                                                <img src="{{ asset('storage/' . $companyDetails->logo) }}" alt="{{ $companyDetails->company_name }}" />
+                                            @else
+                                                <img src="{{ asset('images/logo.png') }}" alt="" />
+                                            @endif
+                                        </a>
                                     </div>
                                     <div class="text">
-                                        <p>Our Hospital has grown to provide a world class facility for the clinic advanced restorative. </p>
-                                        <p>We are among the most qualified implant providers in the Kilimanjaro with over 10 years of quality treatment and patient care.</p>
+                                        <p>{{ $companyDetails?->company_name ?? config('app.name') }}</p>
+                                        @if($companyDetails?->address)
+                                            <p>{{ $companyDetails->address }}</p>
+                                        @endif
                                     </div>
                                     <ul class="social-icon-three">
-                                        <li><a href="https://web.facebook.com/St-Joseph-Council-Disignated-Hospital-Moshi-104618398893272" target='_bank'><i class="fab fa-facebook-f"></i></a></li>
-                                        <li><a href="#" target='_bank'><i class="fab fa-twitter"></i></a></li>
-                                        <li><a href="https://www.instagram.com/p/Cb-YXeSoyXR/?utm_source=ig_web_copy_link" target='_bank'><i class="fab fa-instagram"></i></a></li>
-                                        <li><a href="#" target='_bank'><i class="fab fa-linkedin-in"></i></a></li>
-                                        <li><a href="/login" target='_blank'><i class="fab fa-browser"></i></a></li>
+                                        @if($companyDetails?->facebook)
+                                            <li><a href="{{ $companyDetails->facebook }}" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                                        @endif
+                                        @if($companyDetails?->twitter)
+                                            <li><a href="{{ $companyDetails->twitter }}" target="_blank"><i class="fab fa-twitter"></i></a></li>
+                                        @endif
+                                        @if($companyDetails?->instagram)
+                                            <li><a href="{{ $companyDetails->instagram }}" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                                        @endif
+                                        @if($companyDetails?->linkedin)
+                                            <li><a href="{{ $companyDetails->linkedin }}" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+                                        @endif
+                                        <li><a href="/login" target="_blank"><i class="fab fa-browser"></i></a></li>
                                     </ul>
                                 </div>
                             </div>
@@ -102,27 +118,49 @@
                                      <!--Footer Column-->
                                     <div class="widget-content">
                                         <ul class="contact-list">
-                                            <li>
-                                                <span class="icon flaticon-placeholder"></span>
-                                                <div class="text">P.O Box 330 Moshi, Soweto <Br>Kilimanjaro, Tanzania</div>
-                                            </li>
+                                            @if($companyDetails?->address)
+                                                <li>
+                                                    <span class="icon flaticon-placeholder"></span>
+                                                    <div class="text">{{ $companyDetails->address }}</div>
+                                                </li>
+                                            @endif
 
-                                            <li>
-                                                <span class="icon flaticon-call-1"></span>
-                                                <div class="text">Mon to Fri : 08:30 - 18:00</div>
-                                                <a href="tel:+89868679575"><strong>+255762367977</strong></a>
-                                            </li>
+                                            @if($companyDetails?->working_hours_weekdays)
+                                                <li>
+                                                    <span class="icon flaticon-call-1"></span>
+                                                    <div class="text">Mon to Fri : {{ $companyDetails->working_hours_weekdays }}</div>
+                                                    @if($companyDetails?->phone)
+                                                        <a href="tel:{{ $companyDetails->phone }}"><strong>{{ $companyDetails->phone }}</strong></a>
+                                                    @endif
+                                                </li>
+                                            @elseif($companyDetails?->phone)
+                                                <li>
+                                                    <span class="icon flaticon-call-1"></span>
+                                                    <a href="tel:{{ $companyDetails->phone }}"><strong>{{ $companyDetails->phone }}</strong></a>
+                                                </li>
+                                            @endif
 
-                                            <li>
-                                                <span class="icon flaticon-email"></span>
-                                                <div class="text">Do you have a Question?<br>
-                                                <a href="mailto:hro@stjosephhospitalmoshi.or.tz"><strong>hro@stjosephhospitalmoshi.or.tz</strong></a></div>
-                                            </li>
+                                            @if($companyDetails?->email)
+                                                <li>
+                                                    <span class="icon flaticon-email"></span>
+                                                    <div class="text">Do you have a Question?<br>
+                                                    <a href="mailto:{{ $companyDetails->email }}"><strong>{{ $companyDetails->email }}</strong></a></div>
+                                                </li>
+                                            @endif
 
-                                            <li>
-                                                <span class="icon flaticon-back-in-time"></span>
-                                                <div class="text">Mon - Sunday 24/7
-                                            </li>
+                                            @if($companyDetails?->working_hours_saturday || $companyDetails?->working_hours_sunday)
+                                                <li>
+                                                    <span class="icon flaticon-back-in-time"></span>
+                                                    <div class="text">
+                                                        @if($companyDetails?->working_hours_saturday)
+                                                            Sat: {{ $companyDetails->working_hours_saturday }}<br>
+                                                        @endif
+                                                        @if($companyDetails?->working_hours_sunday)
+                                                            Sun: {{ $companyDetails->working_hours_sunday }}
+                                                        @endif
+                                                    </div>
+                                                </li>
+                                            @endif
                                         </ul>
                                     </div>
                                 </div>
@@ -149,7 +187,13 @@
                     </div>
                     
                     <div class="copyright-text">
-                        <p>Copyright ©  {{ date('Y') }} <a href="#">ICT Department STJH</a> All Rights Reserved.</p>
+                        <p>Copyright &copy; {{ date('Y') }}
+                            @if($companyDetails?->website)
+                                <a href="{{ $companyDetails->website }}">{{ $companyDetails->company_name ?? 'Our Team' }}</a>
+                            @else
+                                {{ $companyDetails?->company_name ?? 'Our Team' }}
+                            @endif
+                            All Rights Reserved.</p>
                     </div>
                 </div>
             </div>

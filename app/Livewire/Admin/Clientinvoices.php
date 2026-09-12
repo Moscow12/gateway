@@ -25,6 +25,7 @@ class Clientinvoices extends Component
     public $selectedRenewalRequestId;
     public $clientServicesForProcessing;
     public $selectedClientServiceId;
+    public $editedDurationMonths;
 
     public function mount($clientId, $invoiceId)
     {
@@ -50,6 +51,33 @@ class Clientinvoices extends Component
             ->where('client_id', $this->clientId)
             ->orderBy('created_at', 'desc')
             ->get();
+    }
+
+    public function updatedSelectedRenewalRequestId($value)
+    {
+        $this->editedDurationMonths = $value
+            ? LicenseRenewalRequest::find($value)?->duration_months
+            : null;
+    }
+
+    public function updateRenewalDuration()
+    {
+        $this->validate([
+            'selectedRenewalRequestId' => 'required|exists:license_renewal_requests,id',
+            'editedDurationMonths' => 'required|integer|min:1|max:60',
+        ], [
+            'selectedRenewalRequestId.required' => 'Please select a renewal request to update.',
+        ]);
+
+        $renewalRequest = LicenseRenewalRequest::findOrFail($this->selectedRenewalRequestId);
+        $renewalRequest->duration_months = $this->editedDurationMonths;
+        $renewalRequest->end_date = $renewalRequest->start_date
+            ->copy()
+            ->addMonths($this->editedDurationMonths);
+        $renewalRequest->save();
+
+        session()->flash('message', "Renewal request #{$renewalRequest->id} updated to {$this->editedDurationMonths} month(s).");
+        $this->loadProcessingOptions();
     }
 
     public function processLicense()
