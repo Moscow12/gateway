@@ -197,13 +197,18 @@
                                 <i class="bx bx-calendar-edit me-1 text-warning"></i> Requested Duration (months)
                             </label>
                             <input type="number"
-                                   wire:model="editedDurationMonths"
+                                   wire:model.live="editedDurationMonths"
                                    class="form-control @error('editedDurationMonths') is-invalid @enderror"
                                    min="1" max="60" step="1">
                             @error('editedDurationMonths')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
-                            <div class="form-text">Fix this if the client made a mistake when requesting the renewal — the corrected duration is saved when you process the license.</div>
+                            <div class="form-text">
+                                Fix this if the client made a mistake when requesting the renewal — the corrected duration is saved when you process the license.
+                                @if($previewEndDate)
+                                    <br>New license end date: <strong>{{ $previewEndDate->format('d M Y') }}</strong>
+                                @endif
+                            </div>
                         </div>
                     @endif
 

@@ -26,6 +26,8 @@ class Clientinvoices extends Component
     public $clientServicesForProcessing;
     public $selectedClientServiceId;
     public $editedDurationMonths;
+    public $renewalStartDate;
+    public $previewEndDate;
 
     public function mount($clientId, $invoiceId)
     {
@@ -55,8 +57,21 @@ class Clientinvoices extends Component
 
     public function updatedSelectedRenewalRequestId($value)
     {
-        $this->editedDurationMonths = $value
-            ? LicenseRenewalRequest::find($value)?->duration_months
+        $renewalRequest = $value ? LicenseRenewalRequest::find($value) : null;
+        $this->editedDurationMonths = $renewalRequest?->duration_months;
+        $this->renewalStartDate = $renewalRequest?->start_date;
+        $this->recalculatePreviewEndDate();
+    }
+
+    public function updatedEditedDurationMonths()
+    {
+        $this->recalculatePreviewEndDate();
+    }
+
+    protected function recalculatePreviewEndDate()
+    {
+        $this->previewEndDate = ($this->renewalStartDate && is_numeric($this->editedDurationMonths) && $this->editedDurationMonths > 0)
+            ? $this->renewalStartDate->copy()->addMonths((int) $this->editedDurationMonths)
             : null;
     }
 
@@ -72,13 +87,14 @@ class Clientinvoices extends Component
         ]);
 
         $renewalRequest = LicenseRenewalRequest::findOrFail($this->selectedRenewalRequestId);
+        $durationMonths = (int) $this->editedDurationMonths;
 
         // Correct the requested duration first (in case the requester made a
         // mistake) so the license is processed against the right end date.
-        $renewalRequest->duration_months = $this->editedDurationMonths;
+        $renewalRequest->duration_months = $durationMonths;
         $renewalRequest->end_date = $renewalRequest->start_date
             ->copy()
-            ->addMonths($this->editedDurationMonths);
+            ->addMonths($durationMonths);
         $renewalRequest->status = LicenseRenewalRequest::STATUS_PROCESSED;
         $renewalRequest->save();
 
@@ -97,6 +113,8 @@ class Clientinvoices extends Component
         $this->selectedRenewalRequestId = null;
         $this->selectedClientServiceId = null;
         $this->editedDurationMonths = null;
+        $this->renewalStartDate = null;
+        $this->previewEndDate = null;
         $this->loadProcessingOptions();
     }
 

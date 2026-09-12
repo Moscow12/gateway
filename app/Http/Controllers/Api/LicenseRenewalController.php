@@ -23,6 +23,8 @@ class LicenseRenewalController extends Controller
             'commitment_comment' => 'nullable|string',
         ]);
 
+        $validated['duration_months'] = (int) $validated['duration_months'];
+
         $client = Clients::where('secretkey', $validated['secretkey'])->first();
 
         if (!$client) {
