@@ -1,7 +1,7 @@
 @extends('website.layouts.app')
 
 @section('title', 'Contact Us')
-@section('meta_description', 'Get in touch with TechSolutions. We are here to help you with your software development needs.')
+@section('meta_description', 'Get in touch with Tech Scales. We are here to help you with your software development needs.')
 
 @section('content')
     <!-- Page Header -->
@@ -99,21 +99,21 @@
                             <i class="bx bx-map"></i>
                             <div>
                                 <h5>Our Office</h5>
-                                <p>{{ $companyDetails->address ?? 'Dar es Salaam, Tanzania' }}</p>
+                                <p>{{ $companyDetails->address ?? 'Dodoma, Tanzania' }}</p>
                             </div>
                         </div>
                         <div class="contact-info-item">
                             <i class="bx bx-phone"></i>
                             <div>
                                 <h5>Phone</h5>
-                                <p>{{ $companyDetails->phone ?? '+255 123 456 789' }}@if($companyDetails && $companyDetails->fax)<br>Fax: {{ $companyDetails->fax }}@endif</p>
+                                <p>{{ $companyDetails->phone ?? '+255756077558' }}@if($companyDetails && $companyDetails->fax)<br>Fax: {{ $companyDetails->fax }}@endif</p>
                             </div>
                         </div>
                         <div class="contact-info-item">
                             <i class="bx bx-envelope"></i>
                             <div>
                                 <h5>Email</h5>
-                                <p>{{ $companyDetails->email ?? 'info@example.com' }}</p>
+                                <p>{{ $companyDetails->email ?? 'info@techscales.co.tz' }}</p>
                             </div>
                         </div>
                         

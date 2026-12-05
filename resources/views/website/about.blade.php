@@ -1,7 +1,7 @@
 @extends('website.layouts.app')
 
 @section('title', 'About Us')
-@section('meta_description', 'Learn more about TechSolutions - your trusted partner for software development and digital transformation.')
+@section('meta_description', 'Learn more about Tech Scales - your trusted partner for software development and digital transformation.')
 
 @section('content')
     <!-- Page Header -->
@@ -11,7 +11,7 @@
                 <div class="col-lg-8">
                     <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill mb-3" data-aos="fade-up">About Us</span>
                     <h1 class="display-4 fw-bold mb-3" data-aos="fade-up" data-aos-delay="100">
-                        We Are <span class="text-gradient">TechSolutions</span>
+                        We Are <span class="text-gradient">Tech Scales</span>
                     </h1>
                     <p class="lead text-muted" data-aos="fade-up" data-aos-delay="200">
                         Transforming businesses through innovative software solutions since 2014
@@ -70,7 +70,7 @@
                     <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill mb-3">Our Story</span>
                     <h2 class="section-title">{{ $history->title ?? 'A Decade of Innovation' }}</h2>
                     <p class="text-muted mb-4">
-                        {{ $history->content ?? 'Founded in 2014, TechSolutions started with a simple vision: to make technology accessible and beneficial for businesses of all sizes. What began as a small team of passionate developers has grown into a full-service software development company serving clients across multiple industries.' }}
+                        {{ $history->content ?? 'Founded in 2014, Tech Scales started with a simple vision: to make technology accessible and beneficial for businesses of all sizes. What began as a small team of passionate developers has grown into a full-service software development company serving clients across multiple industries.' }}
                     </p>
                     <p class="text-muted">
                         Over the years, we have successfully delivered hundreds of projects, from custom enterprise software to mobile applications and cloud solutions. Our commitment to quality and customer satisfaction has earned us the trust of businesses ranging from startups to established corporations.

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="@yield('meta_description', 'Professional software development company specializing in custom solutions, web applications, and digital transformation.')">
-    <title>@yield('title', 'TechSolutions') - Software Development Company</title>
+    <title>@yield('title', 'Tech Scales') - Software Development Company</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -820,7 +820,7 @@
     <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
         <div class="container">
             <a class="navbar-brand" href="{{ url('/') }}">
-                <span class="text-gradient">Tech</span>Solutions
+                <span class="text-gradient">Tech</span>Scales
             </a>
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <i class="bx bx-menu fs-3"></i>
@@ -933,15 +933,15 @@
                                 <li><i class="bx bx-envelope me-2"></i> {{ $companyDetails->email }}</li>
                             @endif
                         @else
-                            <li><i class="bx bx-map me-2"></i> Dar es Salaam, Tanzania</li>
-                            <li><i class="bx bx-phone me-2"></i> +255 123 456 789</li>
-                            <li><i class="bx bx-envelope me-2"></i> info@example.com</li>
+                            <li><i class="bx bx-map me-2"></i> Dodoma, Tanzania</li>
+                            <li><i class="bx bx-phone me-2"></i> +255756077558</li>
+                            <li><i class="bx bx-envelope me-2"></i> info@techscales.co.tz</li>
                         @endif
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; {{ date('Y') }} {{ $companyDetails->company_name ?? 'TechSolutions' }}. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} {{ $companyDetails->company_name ?? 'Tech Scales' }}. All rights reserved.</p>
             </div>
         </div>
     </footer>

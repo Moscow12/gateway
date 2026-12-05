@@ -11,7 +11,7 @@
                     <div class="hero-content" data-aos="fade-right">
                         @if($heroSection)
                             <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill mb-3">
-                                {{ $heroSection->subtitle ?? 'Welcome to TechSolutions' }}
+                                {{ $heroSection->subtitle ?? 'Welcome to Tech Scales' }}
                             </span>
                             <h1 class="hero-title">
                                 {!! nl2br(e($heroSection->title)) !!}
@@ -66,7 +66,7 @@
                                 </div>
                                 <div class="code-content">
                                     <div class="code-line"><span class="code-comment">// Building your digital future</span></div>
-                                    <div class="code-line"><span class="code-keyword">const</span> <span class="code-function">solution</span> = <span class="code-keyword">await</span> TechSolutions.<span class="code-function">create</span>({</div>
+                                    <div class="code-line"><span class="code-keyword">const</span> <span class="code-function">solution</span> = <span class="code-keyword">await</span> Tech Scales.<span class="code-function">create</span>({</div>
                                     <div class="code-line">&nbsp;&nbsp;innovation: <span class="code-string">'unlimited'</span>,</div>
                                     <div class="code-line">&nbsp;&nbsp;quality: <span class="code-string">'exceptional'</span>,</div>
                                     <div class="code-line">});</div>
@@ -427,21 +427,21 @@
                             <i class="bx bx-map"></i>
                             <div>
                                 <h5>Our Location</h5>
-                                <p>Dar es Salaam, Tanzania</p>
+                                <p>Dodoma, Tanzania</p>
                             </div>
                         </div>
                         <div class="contact-info-item">
                             <i class="bx bx-phone"></i>
                             <div>
                                 <h5>Phone Number</h5>
-                                <p>+255 123 456 789</p>
+                                <p>+255756077558</p>
                             </div>
                         </div>
                         <div class="contact-info-item">
                             <i class="bx bx-envelope"></i>
                             <div>
                                 <h5>Email Address</h5>
-                                <p>info@techsolutions.co.tz</p>
+                                <p>info@Tech Scales.co.tz</p>
                             </div>
                         </div>
                         <div class="contact-info-item mb-0">

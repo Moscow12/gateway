@@ -56,7 +56,7 @@ class RegionDistrictSeeder extends Seeder
                 ]
             ],    
             [
-                "name"=> "Dar es Salaam",
+                "name"=> "Dodoma",
                 "districts" => [
                 
                     ["name"=> "Kinondoni"],
