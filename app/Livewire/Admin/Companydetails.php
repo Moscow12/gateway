@@ -46,6 +46,12 @@ class Companydetails extends Component
     public $working_hours_saturday;
     public $working_hours_sunday;
 
+    // Website statistics (shown on the public home page)
+    public $stat_projects_completed;
+    public $stat_happy_clients;
+    public $stat_years_experience;
+    public $stat_support_label;
+
     public function mount()
     {
         $this->loadCompanyDetails();
@@ -86,6 +92,12 @@ class Companydetails extends Component
             $this->working_hours_weekdays = $company->working_hours_weekdays;
             $this->working_hours_saturday = $company->working_hours_saturday;
             $this->working_hours_sunday = $company->working_hours_sunday;
+
+            // Website statistics
+            $this->stat_projects_completed = $company->stat_projects_completed;
+            $this->stat_happy_clients = $company->stat_happy_clients;
+            $this->stat_years_experience = $company->stat_years_experience;
+            $this->stat_support_label = $company->stat_support_label;
         }
     }
 
@@ -130,6 +142,11 @@ class Companydetails extends Component
             'working_hours_weekdays' => 'nullable|string|max:100',
             'working_hours_saturday' => 'nullable|string|max:100',
             'working_hours_sunday' => 'nullable|string|max:100',
+            // Website statistics
+            'stat_projects_completed' => 'nullable|integer|min:0|max:1000000',
+            'stat_happy_clients' => 'nullable|integer|min:0|max:1000000',
+            'stat_years_experience' => 'nullable|integer|min:0|max:200',
+            'stat_support_label' => 'nullable|string|max:20',
         ]);
 
         $data = [
@@ -158,6 +175,11 @@ class Companydetails extends Component
             'working_hours_weekdays' => $this->working_hours_weekdays,
             'working_hours_saturday' => $this->working_hours_saturday,
             'working_hours_sunday' => $this->working_hours_sunday,
+            // Website statistics (blank input clears the value)
+            'stat_projects_completed' => $this->blankToNull($this->stat_projects_completed),
+            'stat_happy_clients' => $this->blankToNull($this->stat_happy_clients),
+            'stat_years_experience' => $this->blankToNull($this->stat_years_experience),
+            'stat_support_label' => $this->blankToNull($this->stat_support_label),
             'user_id' => Auth::id(),
         ];
 
@@ -179,6 +201,11 @@ class Companydetails extends Component
         $this->isEditMode = false;
         $this->logo = null;
         $this->loadCompanyDetails();
+    }
+
+    private function blankToNull($value)
+    {
+        return ($value === '' || $value === null) ? null : $value;
     }
 
     public function render()

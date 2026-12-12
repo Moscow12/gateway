@@ -33,7 +33,17 @@ class companydetail extends Model
         'working_hours_weekdays',
         'working_hours_saturday',
         'working_hours_sunday',
+        'stat_projects_completed',
+        'stat_happy_clients',
+        'stat_years_experience',
+        'stat_support_label',
         'user_id',
+    ];
+
+    protected $casts = [
+        'stat_projects_completed' => 'integer',
+        'stat_happy_clients' => 'integer',
+        'stat_years_experience' => 'integer',
     ];
 
     public function user()

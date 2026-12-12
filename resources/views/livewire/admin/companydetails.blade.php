@@ -21,7 +21,7 @@
 
     <!-- Flash Message -->
     @if (session()->has('message'))
-        <div class="alert alert-success alert-dismissible fade show border-0 bg-success bg-opacity-10" role="alert">
+        <div class="alert alert-success alert-dismissible fade show border-0 bg-opacity-10" role="alert">
             <div class="d-flex align-items-center">
                 <div class="fs-3 text-success"><i class="bx bx-check-circle"></i></div>
                 <div class="ms-3">
@@ -54,8 +54,8 @@
 
                         <div class="d-flex flex-column gap-2 text-start">
                             <div class="d-flex align-items-center">
-                                <div class="icon-box bg-primary bg-opacity-10 rounded-circle me-3">
-                                    <i class="bx bx-phone text-primary"></i>
+                                <div class="icon-box bg-info bg-opacity-10 rounded-circle me-3">
+                                    <i class="bx text-primary bx-phone"></i>
                                 </div>
                                 <div>
                                     <small class="text-muted d-block">Phone</small>
@@ -63,7 +63,7 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-center">
-                                <div class="icon-box bg-success bg-opacity-10 rounded-circle me-3">
+                                <div class="icon-box bg-opacity-10 rounded-circle me-3">
                                     <i class="bx bx-envelope text-success"></i>
                                 </div>
                                 <div>
@@ -531,6 +531,58 @@
                                        placeholder="e.g. Closed"
                                        {{ $hasExistingData && !$isEditMode ? 'disabled' : '' }}>
                                 @error('working_hours_sunday')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Website Statistics -->
+                <div class="card radius-10 mb-4">
+                    <div class="card-header bg-transparent">
+                        <div class="d-flex align-items-center">
+                            <div class="card-icon bg-success bg-opacity-10 rounded-circle p-2 me-3">
+                                <i class="bx bx-bar-chart-alt-2 text-success fs-5"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Website Statistics</h6>
+                                <small class="text-muted">Numbers shown on the public home page. Leave a field blank to hide it.</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            @foreach([
+                                ['stat_projects_completed', 'Projects Completed', 'bx-briefcase-alt-2', 'text-primary', 'e.g. 150'],
+                                ['stat_happy_clients', 'Happy Clients', 'bx-happy-heart-eyes', 'text-success', 'e.g. 50'],
+                                ['stat_years_experience', 'Years of Experience', 'bx-award', 'text-warning', 'e.g. 10'],
+                            ] as [$field, $label, $icon, $color, $placeholder])
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold">
+                                    <i class="bx {{ $icon }} me-1 {{ $color }}"></i> {{ $label }}
+                                </label>
+                                <input type="number" min="0" step="1"
+                                       wire:model="{{ $field }}"
+                                       class="form-control @error($field) is-invalid @enderror"
+                                       placeholder="{{ $placeholder }}"
+                                       {{ $hasExistingData && !$isEditMode ? 'disabled' : '' }}>
+                                @error($field)
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            @endforeach
+
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold">
+                                    <i class="bx bx-support me-1 text-info"></i> Support Availability
+                                </label>
+                                <input type="text"
+                                       wire:model="stat_support_label"
+                                       class="form-control @error('stat_support_label') is-invalid @enderror"
+                                       placeholder="e.g. 24/7"
+                                       {{ $hasExistingData && !$isEditMode ? 'disabled' : '' }}>
+                                @error('stat_support_label')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
