@@ -121,11 +121,6 @@ new #[Layout('components.layouts.guest')] class extends Component
                 </span>
             </button>
 
-            <!-- Sign up -->
-            <p class="hp-auth-footer">
-                Don't have an account yet?
-                <a href="{{ route('register') }}" wire:navigate>Sign up here</a>
-            </p>
         </form>
         </div>
     </div>

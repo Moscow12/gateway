@@ -91,63 +91,115 @@
             </div>
             <div class="col-lg-8">
                 <div class="card">
-                    <div class="card-hearder">
-                            @if(session()->has('success'))
-                                <div class="alert alert-success">{{ session('success') }}</div>
-                            @endif
+                    <div class="card-body p-4">
+                        @if(session()->has('success'))
+                            <div class="alert alert-success d-flex align-items-center gap-2" role="alert">
+                                <i class="bx bx-check-circle fs-5"></i>
+                                <span>{{ session('success') }}</span>
+                            </div>
+                        @endif
+
+                        <form wire:submit="updateprofile" x-data="{ showPassword: false, showConfirm: false }">
+                            {{-- Account details --}}
+                            <h5 class="mb-1">Account details</h5>
+                            <p class="text-secondary small mb-4">Update the contact information on your account.</p>
+
+                            <div class="row mb-3">
+                                <label for="profile-name" class="col-sm-3 col-form-label fw-semibold">Full Name</label>
+                                <div class="col-sm-9">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bx bx-user"></i></span>
+                                        <input type="text" id="profile-name" class="form-control" value="{{ $user->name }}" disabled>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <label for="profile-email" class="col-sm-3 col-form-label fw-semibold">Email</label>
+                                <div class="col-sm-9">
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text"><i class="bx bx-envelope"></i></span>
+                                        <input type="email" id="profile-email" wire:model="email"
+                                               class="form-control @error('email') is-invalid @enderror"
+                                               autocomplete="email">
+                                        @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <label for="profile-phone" class="col-sm-3 col-form-label fw-semibold">Phone</label>
+                                <div class="col-sm-9">
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text"><i class="bx bx-phone"></i></span>
+                                        <input type="tel" id="profile-phone" wire:model="phone"
+                                               class="form-control @error('phone') is-invalid @enderror"
+                                               autocomplete="tel">
+                                        @error('phone') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            {{-- Change password --}}
+                            <h5 class="mb-1">Change password</h5>
+                            <p class="text-secondary small mb-4">Leave both fields blank to keep your current password.</p>
+
+                            <div class="row mb-3">
+                                <label for="profile-password" class="col-sm-3 col-form-label fw-semibold">New Password</label>
+                                <div class="col-sm-9">
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text"><i class="bx bx-lock-alt"></i></span>
+                                        <input :type="showPassword ? 'text' : 'password'" id="profile-password" wire:model="password"
+                                               class="form-control @error('password') is-invalid @enderror"
+                                               placeholder="At least 6 characters" autocomplete="new-password">
+                                        <button type="button" class="btn btn-outline-secondary" @click="showPassword = !showPassword"
+                                                :title="showPassword ? 'Hide password' : 'Show password'"
+                                                :aria-label="showPassword ? 'Hide password' : 'Show password'">
+                                            <i class="bx" :class="showPassword ? 'bx-hide' : 'bx-show'"></i>
+                                        </button>
+                                        @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-4">
+                                <label for="profile-password-confirmation" class="col-sm-3 col-form-label fw-semibold">Confirm Password</label>
+                                <div class="col-sm-9">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bx bx-lock-alt"></i></span>
+                                        <input :type="showConfirm ? 'text' : 'password'" id="profile-password-confirmation" wire:model="password_confirmation"
+                                               class="form-control" placeholder="Re-enter new password" autocomplete="new-password">
+                                        <button type="button" class="btn btn-outline-secondary" @click="showConfirm = !showConfirm"
+                                                :title="showConfirm ? 'Hide password' : 'Show password'"
+                                                :aria-label="showConfirm ? 'Hide password' : 'Show password'">
+                                            <i class="bx" :class="showConfirm ? 'bx-hide' : 'bx-show'"></i>
+                                        </button>
+                                    </div>
+                                    <div class="small mt-2" x-show="$wire.password_confirmation" x-cloak>
+                                        <span x-show="$wire.password === $wire.password_confirmation" class="text-success">
+                                            <i class="bx bx-check-circle"></i> Passwords match
+                                        </span>
+                                        <span x-show="$wire.password !== $wire.password_confirmation" class="text-danger">
+                                            <i class="bx bx-x-circle"></i> Passwords do not match
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-9 offset-sm-3">
+                                    <button type="submit" class="btn btn-primary px-4" wire:loading.attr="disabled" wire:target="updateprofile">
+                                        <span wire:loading.remove wire:target="updateprofile"><i class="bx bx-save me-1"></i> Save Changes</span>
+                                        <span wire:loading wire:target="updateprofile">
+                                            <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Saving...
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
                     </div>
-                    <div class="card-body">
-                    <form action="" method="POST" wire:submit.prevent="updateprofile">
-                        @csrf
-                        <div class="row mb-3">
-                            <div class="col-sm-3">
-                                <h6 class="mb-0">Full Name</h6>
-                            </div>
-                            <div class="col-sm-9 text-secondary">
-                                <input type="text" class="form-control" value="{{ $user->name }}" disabled />
-                            </div>
-                        </div>
-                        <div class="row mb-3">
-                            <div class="col-sm-3">
-                                <h6 class="mb-0">Email</h6>
-                            </div>
-                            <div class="col-sm-9 text-secondary">
-                                <input type="text" class="form-control" value="{{ $user->email }}" name="email" wire:model="email" />
-                                @error('email') <span style="color:red;">{{ $message }}</span> @enderror
-                            </div>
-                        </div>
-                        <div class="row mb-3">
-                            <div class="col-sm-3">
-                                <h6 class="mb-0">Phone</h6>
-                            </div>
-                            <div class="col-sm-9 text-secondary">
-                                <input type="text" class="form-control" value="{{ $user->phone }}" wire:model="phone" />
-                                @error('phone') <span style="color:red;">{{ $message }}</span> @enderror
-                            </div>
-                        </div>
-                        <div class="row mb-3">
-                            <label for="input38" class="col-sm-3 col-form-label">Enter Password</label>
-                            <div class="col-sm-9">
-                                <input type="password" class="form-control" id="password" name="password"  wire:model="password" placeholder="Choose Password">
-                                    @error('password') <span style="color:red;">{{ $message }}</span> @enderror
-                            </div>
-                        </div> 
-                        <div class="row mb-3">
-                            <label for="input38" class="col-sm-3 col-form-label">Confirm Password</label>
-                            <div class="col-sm-9">
-                                <input type="password" class="form-control" id="password" name="password" wire:model="password_confirmation"  placeholder="Choose Password">
-                                    @error('password') <span style="color:red;">{{ $message }}</span> @enderror
-                            </div>
-                        </div>  
-                       
-                        <div class="row">
-                            <div class="col-sm-3"></div>
-                            <div class="col-sm-9 text-secondary">
-                                <input type="submit" class="btn btn-primary px-4" value="Save Changes" />
-                            </div>
-                        </div>                   
-                    </div>
-                    </form>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
@@ -179,4 +231,5 @@
         </div>
     </div>
 </div>
+<style>[x-cloak] { display: none !important; }</style>
 </div>
