@@ -93,11 +93,11 @@
 
                         <div class="hm-float hm-float-1">
                             <i class="bx bx-shield-quarter"></i>
-                            <div><strong>Secure</strong><span>by design</span></div>
+                            <div><strong>Secured</strong><span>Systems</span></div>
                         </div>
                         <div class="hm-float hm-float-2">
                             <i class="bx bx-cloud-upload"></i>
-                            <div><strong>Cloud ready</strong><span>scalable systems</span></div>
+                            <div><strong>Tech Scales ready</strong><span>scalable systems</span></div>
                         </div>
                     </div>
                 </div>
