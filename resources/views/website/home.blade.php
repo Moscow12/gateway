@@ -414,6 +414,7 @@
 
                     <form class="contact-form" method="POST" action="{{ route('contact-submit') }}">
                         @csrf
+                        <x-spam-guard />
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <input type="text" name="name" value="{{ old('name') }}" class="form-control @error('name') is-invalid @enderror" placeholder="Your name *" required>

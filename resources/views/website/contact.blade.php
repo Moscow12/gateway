@@ -38,6 +38,7 @@
 
                         <form action="{{ url('/contact-submit') }}" method="POST" class="contact-form">
                             @csrf
+                            <x-spam-guard />
                             <div class="row g-4">
                                 <div class="col-md-6">
                                     <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
